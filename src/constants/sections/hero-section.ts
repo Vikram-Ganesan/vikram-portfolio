@@ -6,4 +6,6 @@ export const heroSection = {
   primaryAction: 'Explore my work',
   secondaryAction: 'View experience',
   tertiaryAction: "Let's connect",
+  viewResumeAction: 'View resume',
+  downloadResumeAction: 'Download resume',
 } as const;
