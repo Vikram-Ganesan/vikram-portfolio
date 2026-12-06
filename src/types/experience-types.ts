@@ -4,7 +4,6 @@ export interface ExperienceEntry {
   readonly dates: string;
   readonly duration: string;
   readonly location: string;
-  readonly summary: string;
   readonly highlights: readonly string[];
   readonly technologies: readonly string[];
   readonly logo: string;

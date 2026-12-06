@@ -76,7 +76,7 @@ function TechnologyItems({ duplicate = false }: { readonly duplicate?: boolean }
         key={`${duplicate ? 'duplicate-' : ''}${technology}`}
         aria-hidden={duplicate || undefined}
       >
-        <span className="inline-flex min-h-12 items-center gap-3 rounded-control border border-border-default bg-surface-primary/70 px-4 py-2.5">
+        <span className="border-trace inline-flex min-h-12 items-center gap-3 rounded-control border border-border-default bg-surface-primary/70 px-4 py-2.5">
           <span
             className={`grid size-5 shrink-0 place-items-center text-lg ${mark.colorClass}`}
             aria-hidden="true"

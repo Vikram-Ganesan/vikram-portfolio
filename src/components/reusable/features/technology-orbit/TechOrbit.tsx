@@ -1,5 +1,5 @@
 import { SiDocker, SiGo, SiNodedotjs, SiPostgresql, SiReact, SiTypescript } from 'react-icons/si';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { FaAws, FaJava } from 'react-icons/fa6';
 import type { IconType } from 'react-icons';
 import { cn } from '../../../../lib/cn';
@@ -80,6 +80,60 @@ const orbitTechnologies: readonly OrbitTechnology[] = [
 
 export function TechOrbit({ portraitSrc, portraitAlt }: TechOrbitProps) {
   const [activeTechnology, setActiveTechnology] = useState<string | null>(null);
+  const orbitTrackRef = useRef<HTMLDivElement>(null);
+  const orbitStarRef = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const orbitTrack = orbitTrackRef.current;
+    const orbitStar = orbitStarRef.current;
+    if (!orbitTrack || !orbitStar) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const technologies = Array.from(orbitTrack.querySelectorAll<HTMLElement>('.orbit-technology'));
+    const starRadius = orbitStar.getBoundingClientRect().width / 2;
+    let previousContact: HTMLElement | null = null;
+    let frameId = 0;
+
+    function findSparkContact() {
+      const currentStar = orbitStarRef.current;
+      if (!currentStar) return;
+
+      const starBounds = currentStar.getBoundingClientRect();
+      const starX = starBounds.left + starBounds.width / 2;
+      const starY = starBounds.top + starBounds.height / 2;
+      let closestTechnology: HTMLElement | null = null;
+      let closestDistance = Number.POSITIVE_INFINITY;
+
+      for (const technology of technologies) {
+        const bounds = technology.getBoundingClientRect();
+        const horizontalDistance = bounds.left + bounds.width / 2 - starX;
+        const verticalDistance = bounds.top + bounds.height / 2 - starY;
+        const distance = Math.hypot(horizontalDistance, verticalDistance);
+
+        if (distance < closestDistance) {
+          closestDistance = distance;
+          closestTechnology = technology;
+        }
+      }
+
+      const contactDistance = (closestTechnology?.offsetWidth ?? 0) / 2 + starRadius + 7;
+      const nextContact = closestDistance <= contactDistance ? closestTechnology : null;
+
+      if (nextContact !== previousContact) {
+        if (previousContact) delete previousContact.dataset.orbitContact;
+        if (nextContact) nextContact.dataset.orbitContact = 'true';
+        previousContact = nextContact;
+      }
+
+      frameId = window.requestAnimationFrame(findSparkContact);
+    }
+
+    frameId = window.requestAnimationFrame(findSparkContact);
+    return () => {
+      window.cancelAnimationFrame(frameId);
+      technologies.forEach((technology) => delete technology.dataset.orbitContact);
+    };
+  }, []);
 
   return (
     <div className="relative mx-auto aspect-square w-full max-w-[30rem]">
@@ -88,14 +142,16 @@ export function TechOrbit({ portraitSrc, portraitAlt }: TechOrbitProps) {
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute inset-[8%] rounded-full border border-sky-300/20"
+        className="border-trace border-trace--circle pointer-events-none absolute inset-[8%] rounded-full border border-sky-500/25 dark:border-sky-300/20"
         aria-hidden="true"
-      />
+      >
+        <span className="orbit-ring-star" ref={orbitStarRef} />
+      </div>
       <div
         className={cn(
-          'absolute inset-[8%] animate-tech-orbit motion-reduce:animate-none',
-          activeTechnology && '[animation-play-state:paused]',
+          'orbit-track absolute inset-[8%] animate-tech-orbit motion-reduce:animate-none',
         )}
+        ref={orbitTrackRef}
       >
         {orbitTechnologies.map(({ name, Icon, colorClass, positionClass, tooltipPlacement }) => {
           const tooltipId = `technology-tooltip-${name.toLowerCase().replaceAll('.', '-')}`;
@@ -105,11 +161,9 @@ export function TechOrbit({ portraitSrc, portraitAlt }: TechOrbitProps) {
             <span
               key={name}
               className={cn(
-                'absolute z-20 grid size-12 cursor-help place-items-center rounded-full border border-sky-200/15 bg-surface-primary/90 shadow-lg backdrop-blur transition duration-200 hover:scale-110 hover:border-sky-200/50 focus-visible:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 motion-reduce:animate-none',
+                'orbit-technology animate-tech-counter-orbit absolute z-20 grid size-12 cursor-help place-items-center rounded-full border border-sky-500/35 bg-surface-primary/90 shadow-lg backdrop-blur transition duration-200 hover:scale-110 hover:border-sky-600/60 focus-visible:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 motion-reduce:animate-none dark:border-sky-200/15 dark:hover:border-sky-200/50 dark:focus-visible:ring-sky-300',
                 positionClass,
-                activeTechnology === name
-                  ? 'z-30 scale-110 border-sky-200/50 [animation-play-state:paused]'
-                  : 'animate-tech-counter-orbit',
+                isActive && 'z-30',
               )}
               role="img"
               aria-label={name}
@@ -132,7 +186,7 @@ export function TechOrbit({ portraitSrc, portraitAlt }: TechOrbitProps) {
           );
         })}
       </div>
-      <div className="absolute inset-[18%] z-10 overflow-hidden rounded-full bg-gradient-to-b from-sky-900/30 to-surface-primary/50">
+      <div className="absolute inset-[18%] z-10 overflow-hidden rounded-full bg-gradient-to-b from-sky-100/90 via-white/65 to-rose-100/70 ring-1 ring-sky-300/45 dark:from-sky-900/30 dark:to-surface-primary/50 dark:ring-sky-200/15">
         <img
           className="size-full object-contain object-bottom drop-shadow-2xl"
           src={portraitSrc}
