@@ -7,11 +7,11 @@ export function ExperienceSection() {
     <section id="experience" className="page-width section-space">
       <SectionHeading content={experienceHeading} />
 
-      <div className="mt-12 max-w-5xl border-l border-line pl-6 sm:pl-8">
+      <div className="border-trace border-trace--vertical mt-12 max-w-5xl border-l border-line pl-6 sm:pl-8">
         {experience.map((entry) => (
           <article className="relative pb-12 last:pb-0" key={`${entry.company}-${entry.role}`}>
             <span
-              className="absolute -left-[1.94rem] top-1 size-3 rounded-full border-2 border-canvas bg-accent shadow-[0_0_0_1px_var(--accent)] sm:-left-[2.44rem]"
+              className="experience-marker absolute -left-[1.94rem] top-1 size-3 rounded-full border-2 border-canvas bg-accent shadow-[0_0_0_1px_var(--accent)] sm:-left-[2.44rem]"
               aria-hidden="true"
             />
             <div className="max-w-4xl">
@@ -39,8 +39,7 @@ export function ExperienceSection() {
                   </div>
                 </div>
               </div>
-              <p className="mt-5 max-w-3xl text-sm leading-7 text-muted">{entry.summary}</p>
-              <ul className="mt-4 max-w-3xl space-y-2.5">
+              <ul className="mt-5 max-w-3xl space-y-2.5">
                 {entry.highlights.map((highlight) => (
                   <li className="flex gap-3 text-sm leading-6 text-muted" key={highlight}>
                     <TaskAltIcon

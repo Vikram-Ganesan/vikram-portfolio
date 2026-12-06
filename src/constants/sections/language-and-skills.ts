@@ -40,9 +40,24 @@ export const expertiseHeading = {
 
 export const skillGroups = [
   { title: 'Languages', skills: ['Go', 'Java', 'TypeScript', 'JavaScript', 'SQL'] },
-  { title: 'Frontend', skills: ['React', 'HTML', 'CSS', 'Material UI'] },
-  { title: 'Backend', skills: ['Node.js', 'REST APIs', 'WebSockets', 'Server-Sent Events'] },
-  { title: 'Data', skills: ['PostgreSQL', 'SQL Server', 'Relational modeling'] },
-  { title: 'Cloud & delivery', skills: ['Docker', 'AWS', 'Azure', 'CI / CD'] },
-  { title: 'Integrations', skills: ['AI / LLM applications', 'Salesforce', 'Stripe'] },
+  {
+    title: 'Frontend',
+    skills: ['React', 'HTML', 'CSS', 'Tailwind CSS', 'Bootstrap', 'Material UI'],
+  },
+  {
+    title: 'Backend & APIs',
+    skills: ['Node.js', 'REST APIs', 'BFF', 'WebSockets', 'Server-Sent Events', 'Webhooks'],
+  },
+  {
+    title: 'Data',
+    skills: ['PostgreSQL', 'SQL Server / SSMS', 'MySQL', 'Relational modeling'],
+  },
+  {
+    title: 'Cloud & delivery',
+    skills: ['AWS Cognito', 'Amazon S3', 'Amazon EC2', 'Rekognition', 'Azure', 'Docker', 'CI / CD'],
+  },
+  {
+    title: 'AI & integrations',
+    skills: ['AI / LLM applications', 'AG-UI', 'LLM-UI', 'Salesforce', 'Stripe', 'LiveKit'],
+  },
 ];

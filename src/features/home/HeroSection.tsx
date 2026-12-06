@@ -1,6 +1,9 @@
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
 import ArrowOutwardIcon from '@mui/icons-material/ArrowOutward';
+import DownloadRoundedIcon from '@mui/icons-material/DownloadRounded';
+import OpenInNewRoundedIcon from '@mui/icons-material/OpenInNewRounded';
 import profileCutout from '../../assets/images/profile/Vikram-BG-Removed.png';
+import resumePdf from '../../assets/resume/Vikram G Full Stack Developer.pdf';
 import { PROFILE_CONFIG } from '../../constants/profile-constants';
 import { heroSection } from '../../constants/sections/hero-section';
 import { ButtonLink } from '../../components/reusable/base/button';
@@ -46,6 +49,23 @@ export function HeroSection() {
             </ButtonLink>
             <ButtonLink href="#contact" variant="outline">
               {heroSection.tertiaryAction}
+            </ButtonLink>
+            <ButtonLink
+              href={resumePdf}
+              variant="secondary"
+              target="_blank"
+              rel="noopener noreferrer"
+              rightIcon={<OpenInNewRoundedIcon fontSize="small" />}
+            >
+              {heroSection.viewResumeAction}
+            </ButtonLink>
+            <ButtonLink
+              href={resumePdf}
+              variant="ghost"
+              download="Vikram G Full Stack Developer.pdf"
+              leftIcon={<DownloadRoundedIcon fontSize="small" />}
+            >
+              {heroSection.downloadResumeAction}
             </ButtonLink>
           </div>
         </div>
