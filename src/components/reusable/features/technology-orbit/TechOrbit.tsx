@@ -136,7 +136,7 @@ export function TechOrbit({ portraitSrc, portraitAlt }: TechOrbitProps) {
   }, []);
 
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-[36rem]">
+    <div className="relative mx-auto aspect-square w-full max-w-[30rem]">
       <div
         className="absolute inset-[12%] rounded-full bg-gradient-to-br from-sky-500/25 via-blue-500/15 to-rose-500/25 blur-3xl"
         aria-hidden="true"
@@ -186,7 +186,7 @@ export function TechOrbit({ portraitSrc, portraitAlt }: TechOrbitProps) {
           );
         })}
       </div>
-      <div className="absolute inset-[16%] z-10 overflow-hidden rounded-full bg-gradient-to-b from-sky-100/90 via-white/65 to-rose-100/70 ring-1 ring-sky-300/45 dark:from-sky-900/30 dark:to-surface-primary/50 dark:ring-sky-200/15">
+      <div className="absolute inset-[18%] z-10 overflow-hidden rounded-full bg-gradient-to-b from-sky-100/90 via-white/65 to-rose-100/70 ring-1 ring-sky-300/45 dark:from-sky-900/30 dark:to-surface-primary/50 dark:ring-sky-200/15">
         <img
           className="size-full object-contain object-bottom drop-shadow-2xl"
           src={portraitSrc}

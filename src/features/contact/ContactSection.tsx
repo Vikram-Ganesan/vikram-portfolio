@@ -1,25 +1,33 @@
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined';
+import GitHubIcon from '@mui/icons-material/GitHub';
+import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { SOCIAL_LINKS } from '../../constants/social-links-constants';
 import { Button } from '../../components/reusable/base/button';
 import { NetworkCanvas } from '../../components/reusable/features/canvas';
 import { contactSection } from '../../constants/sections/contact-section';
-import { SECTION_IDS } from '../../constants/sections/section-ids';
 import type { ContactInquiry } from '../../types/contact-inquiry-types';
 import {
   ContactEmailNotConfiguredError,
   submitContactInquiry,
 } from '../../services/contact-service';
-import { SocialLinkIcon } from '../../components/reusable/features/SocialLinkIcon';
-import {
-  CONTACT_ERROR_IDS,
-  CONTACT_VALIDATION_FIELDS,
-  validateContactInquiry,
-} from './contact-validation';
+
+const socialIcons = {
+  email: EmailOutlinedIcon,
+  github: GitHubIcon,
+  linkedin: LinkedInIcon,
+} as const;
+
+interface ContactFieldErrors {
+  readonly name?: string;
+  readonly email?: string;
+  readonly message?: string;
+}
 
 export function ContactSection() {
-  const [errors, setErrors] = useState<ReturnType<typeof validateContactInquiry>>({});
+  const [errors, setErrors] = useState<ContactFieldErrors>({});
   const [feedback, setFeedback] = useState('');
   const [isSending, setIsSending] = useState(false);
 
@@ -32,11 +40,21 @@ export function ContactSection() {
     const email = String(formData.get('email') ?? '').trim();
     const subject = String(formData.get('subject') ?? '').trim();
     const message = String(formData.get('message') ?? '').trim();
-    const nextErrors = validateContactInquiry({ name, email, message });
+    const nextErrors: ContactFieldErrors = {
+      ...(!name ? { name: contactSection.validation.nameRequired } : {}),
+      ...(!email
+        ? { email: contactSection.validation.emailRequired }
+        : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+          ? { email: contactSection.validation.emailInvalid }
+          : {}),
+      ...(!message ? { message: contactSection.validation.messageRequired } : {}),
+    };
 
     setErrors(nextErrors);
 
-    const firstInvalidField = CONTACT_VALIDATION_FIELDS.find((field) => nextErrors[field]);
+    const firstInvalidField = (['name', 'email', 'message'] as const).find(
+      (field) => nextErrors[field],
+    );
 
     if (firstInvalidField) {
       setFeedback(contactSection.validation.summary);
@@ -67,7 +85,7 @@ export function ContactSection() {
   }
 
   return (
-    <section id={SECTION_IDS.contact} className="relative isolate overflow-hidden">
+    <section id="contact" className="relative isolate overflow-hidden">
       <NetworkCanvas />
       <div className="page-width section-space relative z-10">
         <div className="grid gap-10 overflow-hidden rounded-lg border border-border-default bg-gradient-to-br from-surface-primary via-surface-primary to-surface-secondary p-6 shadow-xl sm:p-9 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14 lg:p-12">
@@ -81,11 +99,10 @@ export function ContactSection() {
             <p className="mt-5 max-w-md text-sm leading-7 text-content-secondary sm:text-base">
               {contactSection.description}
             </p>
-            <p className="mt-3 max-w-md text-sm leading-6 text-content-secondary">
-              {contactSection.locationLine}
-            </p>
             <ul className="mt-7 space-y-3">
               {SOCIAL_LINKS.map((link) => {
+                const SocialIcon = socialIcons[link.id];
+
                 return (
                   <li key={link.id}>
                     <a
@@ -96,7 +113,7 @@ export function ContactSection() {
                       aria-label={link.label}
                     >
                       <span className="grid size-9 shrink-0 place-items-center rounded-control bg-surface-secondary text-content-secondary transition-colors group-hover:text-content-primary">
-                        <SocialLinkIcon id={link.id} fontSize="small" aria-hidden="true" />
+                        <SocialIcon fontSize="small" aria-hidden="true" />
                       </span>
                       <span className="break-all">{link.displayText}</span>
                     </a>
@@ -122,18 +139,14 @@ export function ContactSection() {
                   disabled={isSending}
                   aria-required="true"
                   aria-invalid={Boolean(errors.name)}
-                  aria-describedby={errors.name ? CONTACT_ERROR_IDS.name : undefined}
+                  aria-describedby={errors.name ? 'contact-name-error' : undefined}
                   onChange={() => {
                     setErrors((current) => ({ ...current, name: undefined }));
                     setFeedback('');
                   }}
                 />
                 {errors.name && (
-                  <span
-                    className="text-xs text-danger-700"
-                    id={CONTACT_ERROR_IDS.name}
-                    role="alert"
-                  >
+                  <span className="text-xs text-danger-700" id="contact-name-error" role="alert">
                     {errors.name}
                   </span>
                 )}
@@ -153,18 +166,14 @@ export function ContactSection() {
                   disabled={isSending}
                   aria-required="true"
                   aria-invalid={Boolean(errors.email)}
-                  aria-describedby={errors.email ? CONTACT_ERROR_IDS.email : undefined}
+                  aria-describedby={errors.email ? 'contact-email-error' : undefined}
                   onChange={() => {
                     setErrors((current) => ({ ...current, email: undefined }));
                     setFeedback('');
                   }}
                 />
                 {errors.email && (
-                  <span
-                    className="text-xs text-danger-700"
-                    id={CONTACT_ERROR_IDS.email}
-                    role="alert"
-                  >
+                  <span className="text-xs text-danger-700" id="contact-email-error" role="alert">
                     {errors.email}
                   </span>
                 )}
@@ -195,18 +204,14 @@ export function ContactSection() {
                 disabled={isSending}
                 aria-required="true"
                 aria-invalid={Boolean(errors.message)}
-                aria-describedby={errors.message ? CONTACT_ERROR_IDS.message : undefined}
+                aria-describedby={errors.message ? 'contact-message-error' : undefined}
                 onChange={() => {
                   setErrors((current) => ({ ...current, message: undefined }));
                   setFeedback('');
                 }}
               />
               {errors.message && (
-                <span
-                  className="text-xs text-danger-700"
-                  id={CONTACT_ERROR_IDS.message}
-                  role="alert"
-                >
+                <span className="text-xs text-danger-700" id="contact-message-error" role="alert">
                   {errors.message}
                 </span>
               )}
