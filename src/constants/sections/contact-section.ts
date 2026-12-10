@@ -1,15 +1,17 @@
 export const contactSection = {
   eyebrow: 'GET IN TOUCH',
-  title: "Let's work together.",
+  title: "Let's build something meaningful together.",
   description:
-    'For business enquiries, job opportunities, collaborations, or any other project, drop me a note.',
+    'I am open to Full-Stack Software Engineer and Software Engineer opportunities where I can contribute to scalable applications, backend services, enterprise integrations, and intelligent workflows.',
+  locationLine:
+    'Based in Chennai, India. Open to suitable opportunities in Bangalore, Coimbatore, and Dubai / the UAE.',
   nameLabel: 'Name',
   emailLabel: 'Email',
   subjectLabel: 'Subject',
   messageLabel: 'Message',
   action: 'Send message',
-  namePlaceholder: 'Tessa Young',
-  emailPlaceholder: 'tessayoung@company.com',
+  namePlaceholder: 'Your name',
+  emailPlaceholder: 'you@company.com',
   subjectPlaceholder: 'Business enquiry or opportunity',
   messagePlaceholder:
     'Share a business enquiry, job opportunity, collaboration, or project idea...',

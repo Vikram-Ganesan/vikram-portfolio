@@ -1,9 +1,10 @@
 export const aboutSection = {
-  eyebrow: 'A BIT MORE',
-  title: 'Curious by nature. Grounded in the details.',
+  eyebrow: 'ABOUT',
+  title: 'Full-stack engineering, grounded in practical delivery.',
   paragraphs: [
-    'My path into software started with a different kind of problem-solving: teaching mathematics. That experience still shapes how I approach engineering: listen closely, make the complicated clear, and help people move forward.',
-    'I studied at Nehru Institute of Technology and have since worked on AI agent experiences, security and governance products, real-time applications, and payment integrations.',
-    'I value clear communication, thoughtful collaboration, and the small engineering decisions that make a product easier to trust and maintain.',
+    'I am a Full-Stack Software Engineer with approximately 2 years of professional software engineering experience building web applications, backend services, APIs, integrations, and workflow-driven products.',
+    'My experience spans Go, Node.js, Java, React, TypeScript, and PostgreSQL. I have worked on security and governance applications, AI/LLM-powered interfaces, configurable AI-agent workflows, payment and subscription systems, Salesforce integrations, and real-time communication features.',
+    'At ZEB, I worked on React and TypeScript-based AI-agent experiences, introducing AG-UI and LLM-UI for dynamic interfaces and human-in-the-loop workflows. I also contributed to Go backend subscription APIs and Stripe webhook integrations.',
+    'Previously at Avasoft, I worked across full-stack development, application architecture, database design, API development, payment integrations, and real-time application features.',
   ],
 } as const;
