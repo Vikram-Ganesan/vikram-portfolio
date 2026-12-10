@@ -97,10 +97,13 @@ export function TechnologyMarquee() {
 
   return (
     <section className="border-y border-line bg-surface-primary/25" aria-label={technologyLabel}>
-      <div className="page-width flex items-center gap-4 py-5 sm:gap-6">
+      <div className="page-width flex flex-col items-start gap-3 py-5 sm:flex-row sm:items-center sm:gap-6">
         <p className="eyebrow shrink-0 whitespace-nowrap">{technologyLabel}</p>
         <div
-          className="technology-marquee-mask min-w-0 flex-1 overflow-hidden motion-reduce:overflow-x-auto"
+          className="technology-marquee-mask w-full min-w-0 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 sm:w-auto sm:flex-1 motion-reduce:overflow-x-auto"
+          role="region"
+          aria-label="Scrollable technology list"
+          tabIndex={0}
           onPointerEnter={() => setIsPaused(true)}
           onPointerLeave={() => setIsPaused(false)}
         >

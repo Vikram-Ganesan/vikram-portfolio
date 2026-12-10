@@ -9,6 +9,7 @@ import {
   NAVIGATION_ITEMS,
 } from '../../../constants/navigation-constants';
 import { PROFILE_CONFIG } from '../../../constants/profile-constants';
+import { WHATSAPP_LINK } from '../../../constants/social-links-constants';
 import { THEME_TOGGLE_LABELS } from '../../../constants/theme-constants';
 import { MOBILE_NAVIGATION_ID } from '../../../constants/component-constants';
 import { useTheme } from '../../../hooks/use-theme';
@@ -16,6 +17,7 @@ import { cn } from '../../../lib/cn';
 import { scrollToSection } from '../../../utils/navigation-utils';
 import { Avatar } from '../../reusable/base/avatar';
 import { ButtonLink } from '../../reusable/base/button';
+import { SocialLinkIcon } from '../../reusable/features/SocialLinkIcon';
 import type { NavBarProps } from './nav-bar-types';
 
 export function NavBar({ className }: NavBarProps) {
@@ -96,6 +98,20 @@ export function NavBar({ className }: NavBarProps) {
         <div className="flex shrink-0 items-center gap-2">
           <div className="hidden lg:block">
             <ButtonLink
+              href={WHATSAPP_LINK.href}
+              variant="outline"
+              size="small"
+              leftIcon={<SocialLinkIcon id="whatsapp" fontSize="small" aria-hidden="true" />}
+              aria-label={WHATSAPP_LINK.label}
+              title={WHATSAPP_LINK.displayText}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span className="hidden xl:inline">{WHATSAPP_LINK.displayText}</span>
+            </ButtonLink>
+          </div>
+          <div className="hidden lg:block">
+            <ButtonLink
               className="hire-shimmer motion-reduce:animate-none"
               href={NAVBAR_LINKS.contact}
               size="small"
@@ -156,6 +172,20 @@ export function NavBar({ className }: NavBarProps) {
                 </a>
               </li>
             ))}
+            <li className="pt-2">
+              <ButtonLink
+                className="w-full"
+                href={WHATSAPP_LINK.href}
+                variant="outline"
+                leftIcon={<SocialLinkIcon id="whatsapp" fontSize="small" aria-hidden="true" />}
+                aria-label={WHATSAPP_LINK.label}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                {WHATSAPP_LINK.displayText}
+              </ButtonLink>
+            </li>
             <li className="pt-2">
               <ButtonLink
                 className="hire-shimmer w-full motion-reduce:animate-none"
