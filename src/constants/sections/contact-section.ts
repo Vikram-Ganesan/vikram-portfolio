@@ -4,7 +4,7 @@ export const contactSection = {
   description:
     'I am open to Full-Stack Software Engineer and Software Engineer opportunities where I can contribute to scalable applications, backend services, enterprise integrations, and intelligent workflows.',
   locationLine:
-    'Based in Chennai, India. Open to suitable opportunities in Bangalore, Coimbatore, and Dubai / the UAE.',
+    'Based in Chennai, India. Open to opportunities in Chennai, Coimbatore, Bengaluru (Bangalore), Hyderabad, the UAE, and remote roles.',
   nameLabel: 'Name',
   emailLabel: 'Email',
   subjectLabel: 'Subject',
