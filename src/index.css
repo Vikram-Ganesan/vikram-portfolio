@@ -475,18 +475,24 @@ dialog.modal-dialog[open] {
 
 @media (max-width: 639px) {
   .technology-marquee-mask {
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
   }
 
   .technology-marquee-mask ul {
-    width: 100%;
-    flex-wrap: wrap;
-    padding-right: 0;
-    animation: none;
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(2, minmax(3rem, auto));
+    gap: 0.5rem 0.75rem;
+    padding-right: 0.75rem;
   }
+}
 
-  .technology-marquee-mask li[aria-hidden='true'] {
-    display: none;
+@media (max-width: 639px) and (prefers-reduced-motion: reduce) {
+  .technology-marquee-mask {
+    overflow-x: auto;
   }
 }
 

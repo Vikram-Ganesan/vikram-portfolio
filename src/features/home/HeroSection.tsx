@@ -35,6 +35,9 @@ export function HeroSection() {
             {heroSection.description}
           </p>
           <p className="mt-3 text-sm font-medium text-accent">{PROFILE_CONFIG.location}</p>
+          <p className="mt-2 max-w-xl text-sm leading-6 text-muted">
+            {heroSection.availabilityLine}
+          </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <ButtonLink
               href={`#${SECTION_IDS.contact}`}
