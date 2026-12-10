@@ -1,12 +1,11 @@
 import profilePhoto from '../../assets/images/profile/Vikram-G.png';
 import { PROFILE_CONFIG } from '../../constants/profile-constants';
 import { aboutSection } from '../../constants/sections/about-section';
-import { SECTION_IDS } from '../../constants/sections/section-ids';
 
 export function AboutSection() {
   return (
-    <section id={SECTION_IDS.about} className="border-y border-line bg-surface-primary/25">
-      <div className="page-width section-space grid items-center gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
+    <section id="about" className="border-y border-line bg-surface-primary/25">
+      <div className="page-width section-space grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         <div className="relative mx-auto w-full max-w-xl">
           <div
             className="absolute -inset-3 rounded-2xl bg-gradient-to-br from-sky-500/20 to-rose-500/20 blur-xl"

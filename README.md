@@ -246,43 +246,29 @@ vikram-portfolio/
 ├── public/
 │   ├── favicon.svg
 │   ├── icons.svg
-│   ├── portfolio.svg
-│   ├── robots.txt
-│   └── sitemap.xml
+│   └── portfolio.svg
 ├── src/
 │   ├── assets/
-│   │   ├── images/
-│   │   │   ├── experience/
-│   │   │   └── profile/
-│   │   └── resume/
-│   ├── api-client/
-│   │   └── email-client.ts
+│   │   └── Vikram-G.png
+│   ├── client/
 │   ├── components/
-│   │   ├── application/
-│   │   ├── layout/nav-bar/
-│   │   └── reusable/
-│   │       ├── base/
-│   │       └── features/
+│   │   ├── reusables/
+│   │   │   ├── base/
+│   │   │   │   ├── buttons/
+│   │   │   │   └── modal/
+│   │   │   └── features/
+│   │   │       ├── loader/
+│   │   │       └── timeline/
+│   │   └── ui/
+│   │       ├── about/
+│   │       └── header/
 │   ├── config/
-│   ├── constants/
-│   │   └── sections/
-│   ├── features/
-│   │   ├── about/
-│   │   ├── contact/
-│   │   ├── experience/
-│   │   ├── home/
-│   │   ├── projects/
-│   │   └── skills/
 │   ├── hooks/
-│   ├── lib/
-│   ├── screens/
 │   ├── services/
-│   ├── types/
-│   ├── utils/
+│   ├── utilities/
 │   ├── App.tsx
-│   ├── index.css
-│   └── main.tsx
-├── docs/
+│   ├── main.tsx
+│   └── index.css
 ├── index.html
 ├── package.json
 ├── eslint.config.js
@@ -293,6 +279,8 @@ vikram-portfolio/
 ├── .gitignore
 └── README.md
 ```
+
+The `client/`, `config/`, `hooks/`, `services/`, `utilities/`, and component subdirectories are currently empty and can be populated as portfolio features are added.
 
 ---
 

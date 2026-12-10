@@ -1,17 +1,15 @@
 import TaskAltIcon from '@mui/icons-material/TaskAlt';
 import { experience, experienceHeading } from '../../constants/sections/experience';
 import { SectionHeading } from '../../components/reusable/features/section-heading';
-import { SECTION_IDS } from '../../constants/sections/section-ids';
-import { TechnologyTag } from '../../components/reusable/features/TechnologyTag';
 
 export function ExperienceSection() {
   return (
-    <section id={SECTION_IDS.experience} className="page-width section-space">
+    <section id="experience" className="page-width section-space">
       <SectionHeading content={experienceHeading} />
 
-      <div className="border-trace border-trace--vertical mt-8 max-w-5xl border-l border-line pl-6 sm:pl-8">
+      <div className="border-trace border-trace--vertical mt-12 max-w-5xl border-l border-line pl-6 sm:pl-8">
         {experience.map((entry) => (
-          <article className="relative pb-8 last:pb-0" key={`${entry.company}-${entry.role}`}>
+          <article className="relative pb-12 last:pb-0" key={`${entry.company}-${entry.role}`}>
             <span
               className="experience-marker absolute -left-[1.94rem] top-1 size-3 rounded-full border-2 border-canvas bg-accent shadow-[0_0_0_1px_var(--accent)] sm:-left-[2.44rem]"
               aria-hidden="true"
@@ -55,7 +53,12 @@ export function ExperienceSection() {
               </ul>
               <div className="mt-5 flex flex-wrap gap-2">
                 {entry.technologies.map((technology) => (
-                  <TechnologyTag key={technology}>{technology}</TechnologyTag>
+                  <span
+                    className="inline-flex min-h-7 items-center rounded-full border border-line bg-surface/50 px-2.5 py-1 text-xs text-muted"
+                    key={technology}
+                  >
+                    {technology}
+                  </span>
                 ))}
               </div>
             </div>

@@ -39,74 +39,25 @@ export const expertiseHeading = {
 } as const;
 
 export const skillGroups = [
+  { title: 'Languages', skills: ['Go', 'Java', 'TypeScript', 'JavaScript', 'SQL'] },
   {
     title: 'Frontend',
-    skills: [
-      'React',
-      'TypeScript',
-      'JavaScript',
-      'HTML5',
-      'CSS3',
-      'Tailwind CSS',
-      'Bootstrap',
-      'AG-UI',
-      'LLM-UI',
-    ],
+    skills: ['React', 'HTML', 'CSS', 'Tailwind CSS', 'Bootstrap', 'Material UI'],
   },
   {
-    title: 'Languages & Backend',
-    skills: ['Go', 'Java', 'JavaScript', 'SQL', 'Node.js', 'REST APIs', 'BFF', 'Fastify'],
+    title: 'Backend & APIs',
+    skills: ['Node.js', 'REST APIs', 'BFF', 'WebSockets', 'Server-Sent Events', 'Webhooks'],
   },
   {
-    title: 'Databases',
-    skills: [
-      'PostgreSQL',
-      'SQL Server',
-      'MySQL',
-      'Database Design',
-      'Relational Modeling',
-      'Entity Relationship Modeling',
-    ],
+    title: 'Data',
+    skills: ['PostgreSQL', 'SQL Server / SSMS', 'MySQL', 'Relational modeling'],
   },
   {
-    title: 'AI & Agent Integration',
-    skills: [
-      'AI-Agent Workflows',
-      'AG-UI',
-      'LLM-UI',
-      'BFF Integration',
-      'Dynamic Component Rendering',
-      'Human-in-the-Loop Interfaces',
-    ],
+    title: 'Cloud & delivery',
+    skills: ['AWS Cognito', 'Amazon S3', 'Amazon EC2', 'Rekognition', 'Azure', 'Docker', 'CI / CD'],
   },
   {
-    title: 'Payments & Integrations',
-    skills: [
-      'Stripe',
-      'Payment Webhooks',
-      'Salesforce',
-      'LiveKit',
-      'Microsoft APIs',
-      'Third-Party API Integrations',
-    ],
-  },
-  {
-    title: 'Cloud & DevOps',
-    skills: [
-      'AWS',
-      'AWS Cognito',
-      'Amazon S3',
-      'Amazon EC2',
-      'Rekognition',
-      'Azure',
-      'Docker',
-      'Git',
-      'GitHub',
-      'GitLab',
-    ],
-  },
-  {
-    title: 'Real-Time Systems',
-    skills: ['WebSockets', 'Server-Sent Events', 'LiveKit', 'Redis', 'Streaming Data Handling'],
+    title: 'AI & integrations',
+    skills: ['AI / LLM applications', 'AG-UI', 'LLM-UI', 'Salesforce', 'Stripe', 'LiveKit'],
   },
 ];

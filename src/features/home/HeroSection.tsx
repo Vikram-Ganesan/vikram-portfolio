@@ -9,48 +9,45 @@ import { heroSection } from '../../constants/sections/hero-section';
 import { ButtonLink } from '../../components/reusable/base/button';
 import { TopographyCanvas } from '../../components/reusable/features/canvas';
 import { TechOrbit } from '../../components/reusable/features/technology-orbit';
-import { SECTION_IDS } from '../../constants/sections/section-ids';
 
 export function HeroSection() {
   return (
     <section
-      id={SECTION_IDS.home}
+      id="home"
       className="relative isolate border-b border-line"
       aria-label={`Introduction to ${PROFILE_CONFIG.fullName}`}
     >
       <TopographyCanvas />
       <div className="page-width grid items-center gap-8 py-10 sm:gap-12 sm:py-16 lg:min-h-[calc(100svh-5rem)] lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
         <div className="relative z-10 order-1 max-w-2xl">
-          <p className="text-sm font-semibold tracking-wide text-ink sm:text-base">
-            <span>{PROFILE_CONFIG.fullName}</span>
-            <span className="mx-2 text-muted" aria-hidden="true">
-              ·
+          <h1 className="text-5xl font-semibold leading-[1.05] text-ink sm:text-6xl lg:text-7xl">
+            Hi, I&apos;m{' '}
+            <span className="mt-2 block bg-gradient-to-r from-sky-400 via-cyan-200 to-rose-400 bg-clip-text text-transparent">
+              {PROFILE_CONFIG.fullName}
             </span>
-            <span className="font-medium text-accent">{PROFILE_CONFIG.role}</span>
-          </p>
-          <h1 className="mt-4 text-4xl font-semibold leading-[1.12] text-ink sm:text-5xl lg:text-6xl">
-            {heroSection.headline}
           </h1>
+          <p className="mt-5 max-w-xl text-lg font-medium text-accent sm:text-xl">
+            {heroSection.roleLine}
+          </p>
           <p className="mt-5 max-w-xl text-sm leading-7 text-muted sm:text-base sm:leading-8">
             {heroSection.description}
           </p>
-          <p className="mt-3 text-sm font-medium text-accent">{PROFILE_CONFIG.location}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <ButtonLink
-              href={`#${SECTION_IDS.contact}`}
+              href="#projects"
               variant="primary"
               rightIcon={<ArrowDownwardIcon fontSize="small" />}
             >
               {heroSection.primaryAction}
             </ButtonLink>
             <ButtonLink
-              href={`#${SECTION_IDS.experience}`}
+              href="#experience"
               variant="secondary"
               leftIcon={<ArrowOutwardIcon fontSize="small" />}
             >
               {heroSection.secondaryAction}
             </ButtonLink>
-            <ButtonLink href={`#${SECTION_IDS.projects}`} variant="outline">
+            <ButtonLink href="#contact" variant="outline">
               {heroSection.tertiaryAction}
             </ButtonLink>
             <ButtonLink
@@ -65,7 +62,7 @@ export function HeroSection() {
             <ButtonLink
               href={resumePdf}
               variant="ghost"
-              download={heroSection.resumeDownloadFilename}
+              download="Vikram G Full Stack Developer.pdf"
               leftIcon={<DownloadRoundedIcon fontSize="small" />}
             >
               {heroSection.downloadResumeAction}

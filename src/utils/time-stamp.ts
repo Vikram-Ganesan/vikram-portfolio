@@ -21,66 +21,14 @@ export const DateFormat = {
 
 export type DateFormat = (typeof DateFormat)[keyof typeof DateFormat];
 
-const BROWSER_TIME_ZONE = Intl.DateTimeFormat().resolvedOptions().timeZone;
-const DATE_ONLY_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
-const EXPLICIT_TIME_ZONE_PATTERN = /(?:Z|[+-]\d{2}:\d{2})$/i;
-
-function getDate(isoDate: string | null): Date {
+export const formatDate = (format: DateFormat, isoDate: string | null): string => {
   const date = isoDate ? new Date(isoDate) : new Date();
-  const isDateOnly = isoDate !== null && DATE_ONLY_PATTERN.test(isoDate);
+  const day = String(date.getDate()).padStart(2, '0');
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const year = String(date.getFullYear());
 
-  if (isoDate && !isDateOnly && !EXPLICIT_TIME_ZONE_PATTERN.test(isoDate)) {
-    throw new RangeError('Date-time input must include an explicit timezone.');
-  }
-
-  if (Number.isNaN(date.getTime())) {
-    throw new RangeError(`Invalid date-time input: ${isoDate ?? 'current time'}.`);
-  }
-
-  return date;
-}
-
-function getDatePart(parts: Intl.DateTimeFormatPart[], type: Intl.DateTimeFormatPartTypes): string {
-  const part = parts.find((item) => item.type === type);
-  if (!part) {
-    throw new RangeError(`Unable to format date part: ${type}.`);
-  }
-  return part.value;
-}
-
-export const formatDate = (
-  format: DateFormat,
-  isoDate: string | null,
-  timeZone: string = BROWSER_TIME_ZONE,
-): string => {
-  const date = getDate(isoDate);
-
-  if (format === DateFormat.ISO) {
-    return date.toISOString();
-  }
-
-  if (format === DateFormat.TIMESTAMP) {
-    return String(date.getTime());
-  }
-
-  const parts = new Intl.DateTimeFormat('en-US', {
-    timeZone,
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).formatToParts(date);
-  const day = getDatePart(parts, 'day');
-  const month = getDatePart(parts, 'month');
-  const year = getDatePart(parts, 'year');
-
-  const shortMonth = new Intl.DateTimeFormat('en-US', {
-    month: 'short',
-    timeZone,
-  }).format(date);
-  const longMonth = new Intl.DateTimeFormat('en-US', {
-    month: 'long',
-    timeZone,
-  }).format(date);
+  const shortMonth = date.toLocaleString('en-US', { month: 'short' });
+  const longMonth = date.toLocaleString('en-US', { month: 'long' });
 
   switch (format) {
     case DateFormat.DD_MM:
@@ -123,28 +71,27 @@ export const formatDate = (
       return month;
 
     case DateFormat.HH_MM:
-      return new Intl.DateTimeFormat('en-GB', {
+      return date.toLocaleTimeString('en-GB', {
         hour: '2-digit',
         minute: '2-digit',
-        timeZone,
-      }).format(date);
+      });
 
     case DateFormat.HH_MM_SS:
-      return new Intl.DateTimeFormat('en-GB', {
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-        timeZone,
-      }).format(date);
+      return date.toLocaleTimeString('en-GB');
 
     case DateFormat.HH_MM_AMPM:
-      return new Intl.DateTimeFormat('en-US', {
+      return date.toLocaleTimeString('en-US', {
         hour: '2-digit',
         minute: '2-digit',
-        timeZone,
-      }).format(date);
+      });
+
+    case DateFormat.ISO:
+      return date.toISOString();
+
+    case DateFormat.TIMESTAMP:
+      return String(date.getTime());
 
     default:
-      throw new RangeError(`Unsupported date format: ${format}.`);
+      return '';
   }
 };

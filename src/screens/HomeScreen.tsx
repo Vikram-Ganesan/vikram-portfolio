@@ -7,7 +7,6 @@ import { ProjectsSection } from '../features/projects/ProjectsSection';
 import { SkillsSection } from '../features/skills/SkillsSection';
 import { TechnologyMarquee } from '../features/skills';
 import { NavBar } from '../components/layout/nav-bar';
-import { LeadershipSection } from '../features/experience/LeadershipSection';
 
 export function HomeScreen() {
   return (
@@ -21,7 +20,6 @@ export function HomeScreen() {
         <ExperienceSection />
         <ProjectsSection />
         <SkillsSection />
-        <LeadershipSection />
         <ContactSection />
       </main>
       <HomeFooter />
