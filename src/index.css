@@ -124,12 +124,14 @@ html {
   min-height: 100%;
   scroll-behavior: smooth;
   scroll-padding-top: 6rem;
+  overflow-x: clip;
 }
 
 body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
+  overflow-x: clip;
   background: var(--page-background);
   background-attachment: fixed;
   color: var(--content-primary);
@@ -160,7 +162,7 @@ a {
 }
 
 .section-space {
-  padding-block: clamp(4rem, 8vw, 7rem);
+  padding-block: clamp(3rem, 5vw, 5rem);
 }
 
 .eyebrow,
@@ -393,6 +395,7 @@ dialog.modal-dialog[open] {
 }
 
 .technology-marquee-mask {
+  contain: layout paint;
   mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
   -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
 }
@@ -467,6 +470,23 @@ dialog.modal-dialog[open] {
   100% {
     box-shadow: 0 0 0 1px var(--accent);
     transform: scale(1);
+  }
+}
+
+@media (max-width: 639px) {
+  .technology-marquee-mask {
+    overflow: hidden;
+  }
+
+  .technology-marquee-mask ul {
+    width: 100%;
+    flex-wrap: wrap;
+    padding-right: 0;
+    animation: none;
+  }
+
+  .technology-marquee-mask li[aria-hidden='true'] {
+    display: none;
   }
 }
 
