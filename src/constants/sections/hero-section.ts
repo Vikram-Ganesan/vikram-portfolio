@@ -1,11 +1,11 @@
 export const heroSection = {
-  ariaLabel: 'Introduction to Vikram G',
-  roleLine: 'Software Engineer · Full-Stack Software Developer · 2+ Years Experience',
+  headline: 'Building scalable applications and reliable backend systems.',
   description:
-    "I'm Vikram, a full-stack engineer working across product interfaces, backend systems, and AI-powered workflows, from the first requirement to deployment.",
-  primaryAction: 'Explore my work',
+    'I build web applications, backend services, REST APIs, enterprise integrations, AI/LLM interfaces, and workflow-driven products using Go, React, Node.js, Java, and TypeScript.',
+  primaryAction: 'Contact me',
   secondaryAction: 'View experience',
-  tertiaryAction: "Let's connect",
+  tertiaryAction: 'Explore projects',
   viewResumeAction: 'View resume',
   downloadResumeAction: 'Download resume',
+  resumeDownloadFilename: 'Vikram G Full Stack Developer.pdf',
 } as const;
